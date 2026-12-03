@@ -402,16 +402,21 @@ export function render({ path }) {
     <h3>Margin scheme for second-hand goods</h3>
     <p>
       Most used vehicles are sold under the margin scheme (Art. 311 to 325 of the VAT Directive; §
-      25a UStG in Germany). EN 16931:2017 has no VAT category for a margin-scheme supply. Every
+      25a UStG in Germany). EN 16931:2017 has no VAT category for a margin-scheme supply: it is
+      written as exempt (category <code>E</code>), and only the exemption reason says why. Every
       margin-scheme vehicle line therefore carries ${Key({ t: REF.marginScheme, value: 'true' })}, so
       that a receiver can tell the margin scheme from a real exemption.
     </p>
     <ul>
       <li>
-        Domestic and intra-EU margin-scheme supplies use VAT category <code>E</code> with an exemption
-        reason text, and the invoice carries the note
+        Domestic and intra-EU margin-scheme supplies use VAT category <code>E</code>. Its VAT
+        breakdown SHOULD carry the exemption reason code <code>VATEX-EU-F</code> (BT-121) together
+        with an exemption reason text (BT-120), and the invoice carries the note
         <q lang="de">Gebrauchtgegenstände/Sonderregelung</q> in BG-1 (Art. 226(14) VAT Directive, § 14a(6)
-        UStG).
+        UStG). The VATEX code list of the European Commission publishes <code>VATEX-EU-F</code> for
+        second-hand goods (entry name <q>Intra-Community acquisition of second hand goods</q>), to be
+        used only with category <code>E</code> (source:
+        <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/pages/467108974/Registry+of+supporting+artefacts+to+implement+EN16931">Registry of supporting artefacts to implement EN 16931</a>, code lists).
       </li>
       <li>
         A margin-scheme export to a country outside the EU uses category <code>G</code> with
@@ -431,6 +436,15 @@ export function render({ path }) {
         confirmed against DIN EN 16931-1:2026. The flag MAY still be given.
       </li>
     </ul>
+    <p>
+      The code does not make the flag redundant under EN 16931:2017. The standard requires only one of
+      the two, code or text (BR-E-10), so the code may be missing. The code belongs to the VAT breakdown, and an invoice has
+      exactly one breakdown for category <code>E</code> (BR-E-01), so the code cannot say which line
+      is the margin-scheme supply when another exempt line shares that breakdown. An export line in
+      category <code>G</code> carries <code>VATEX-EU-G</code>, which leaves no place for the margin
+      scheme. The flag closes these gaps on the line itself until category <code>F</code> is in
+      general use.
+    </p>
     <h3>New means of transport</h3>
     <p>
       An intra-EU supply of a new means of transport (Art. 2(2)(b) and 138 VAT Directive; §§ 1b, 6a

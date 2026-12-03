@@ -9,8 +9,8 @@ definition: "The supply on this line falls under one of the special arrangements
   2006/112/EC Title XII Chapter 4 for second-hand goods, works of art, collectors' items and
   antiques, for which Art. 226(14) requires the mention 'Margin scheme - Second-hand goods' or its
   equivalent. Not the travel agents' margin scheme (Art. 306, Art. 226(13)). A structured hint only:
-  it never replaces the VAT category code, the exemption reason (BT-120) or the Art. 226(14)
-  mention."
+  it never replaces the VAT category code, the exemption reason (BT-120, and the code BT-121, for
+  example VATEX-EU-F) or the Art. 226(14) mention."
 representationTerm: Indicator
 valueFormat: true | false
 grammar: '^(true|false)$'
